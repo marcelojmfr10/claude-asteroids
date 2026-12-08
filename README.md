@@ -47,3 +47,36 @@ Luego visita `http://localhost:3000`.
 - 3 vidas con invencibilidad temporal al reaparecer (parpadeo)
 - Asteroides se parten en fragmentos más pequeños al ser destruidos
 - Partículas de explosión al destruir asteroides
+
+<!-- docs:arquitectura -->
+
+---
+
+# Arquitectura del proyecto
+
+## Stack
+
+- HTML
+- CSS
+- JavaScript (sin dependencias)
+
+## Arquitectura
+
+- Clases ES6 por entidad (`Ship`, `Asteroid`, `Bullet`, `Particle`) y bucle `requestAnimationFrame` con `dt`.
+
+### Estructura
+
+| Ruta | Contenido |
+|---|---|
+| `index.html` | Canvas y carga del script |
+| `game.js` | Entidades, bucle de juego e input |
+
+## Puesta en marcha
+
+- Servidor local (o abrir `index.html`): `npx serve .`
+
+## Notas
+
+- Tamaño del canvas fijado en dos sitios: `const W = 800; const H = 600;` en `game.js` y `width`/`height` del `<canvas>` en `index.html`. Deben coincidir.
+- `pressed()` es lectura destructiva: limpia la tecla; llamarlo como máximo una vez por frame y tecla.
+- `dt` limitado a 50 ms (`Math.min((ts - lastTime) / 1000, 0.05)`).
